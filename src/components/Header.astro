@@ -4,13 +4,13 @@ import HeaderLink from "./HeaderLink.astro";
 ---
 
 <header class="w-full justify-items-center">
-  <nav class="flex justify-between w-2xl mt-5 py-4">
-    <div class="font-medium"><a href="/">{SITE_TITLE}</a></div>
+    <nav class="flex justify-between w-full md:w-2xl mt-2 md:mt-5 md:py-4">
+        <div class="font-medium"><a href="/">{SITE_TITLE}</a></div>
 
-    <div class="flex gap-6 text-sm">
-      <HeaderLink href="/about">About</HeaderLink>
-      <HeaderLink href="/posts">Articles</HeaderLink>
-      <HeaderLink href="/projects">Projects</HeaderLink>
-    </div>
-  </nav>
+        <div class="flex gap-6 text-sm">
+            <!-- <HeaderLink href="/about">About</HeaderLink> -->
+            <HeaderLink href="/posts">Articles</HeaderLink>
+            <!-- <HeaderLink href="/projects">Projects</HeaderLink> -->
+        </div>
+    </nav>
 </header>

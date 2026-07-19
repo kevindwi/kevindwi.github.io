@@ -1,0 +1,20 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+---
+
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+
+  <body class="p-4 md:p-0 h-full justify-items-center">
+    <Header />
+    <main class="w-full md:max-w-2xl md:mx-auto mt-12 md:mt-18">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

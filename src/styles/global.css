@@ -1,22 +1,49 @@
 @import "tailwindcss";
 
+/* newsreader-latin-wght-normal */
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2)
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* source-code-pro-latin-wght-normal */
+@font-face {
+  font-family: "Source Code Pro Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(@fontsource-variable/source-code-pro/files/source-code-pro-latin-wght-normal.woff2)
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* lora-latin-wght-normal */
+@font-face {
+  font-family: 'Lora Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(@fontsource-variable/lora/files/lora-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 @theme {
   --spacing: 4.5px;
-  /*--color-gray-950: #252829;
-  --color-gray-900: #3c4142;
-  --color-gray-800: #535a5b;
-  --color-gray-700: #6b7374;
-  --color-gray-600: #828b8c;
-  --color-main: #9aa4a5;
-  --color-gray-400: #b2bcbd;
-  --color-gray-300: #c1caca;
-  --color-gray-200: #d0d7d7;
-  --color-gray-100: #dfe4e4;
-  --color-gray-50: #eef1f1;*/
 
-  --font-display: "Newsreader", serif;
-  --font-serif: "Lora", serif;
-  --font-mono: "Source Code Pro", monospace;
+  --font-display: "Newsreader Variable", serif;
+  --font-serif: "Lora Variable", serif;
+  --font-mono: "Source Code Pro Variable", monospace;
 
   --color-main: rgb(52, 54, 77);
   --color-display: rgb(31, 26, 214);
@@ -33,19 +60,35 @@ html body {
   }
 
   h1 {
-    @apply font-display text-3xl text-main leading-7;
+    @apply font-display text-3xl text-main leading-10;
   }
 
   h2 {
     @apply font-display text-2xl text-main leading-7;
   }
 
+  h3 {
+    @apply font-display text-main mb-4 text-xl leading-normal;
+  }
+
+  h4 {
+    @apply font-display text-main mb-3 text-lg leading-normal;
+  }
+
+  h5 {
+    @apply font-display text-main mb-2 text-base leading-normal;
+  }
+
+  h6 {
+    @apply font-display text-main mb-2 text-sm leading-normal;
+  }
+
   p {
-    @apply font-serif text-base text-main my-5 leading-6 not-first:mt-5;
+    @apply font-serif text-base text-main my-5 leading-7 not-first:mt-5;
   }
 
   a {
-    @apply font-serif text-display italic break-words underline underline-offset-[3px] transition-colors;
+    @apply font-display text-display italic break-words underline underline-offset-[3px] transition-colors;
   }
 
   ul {
@@ -131,31 +174,31 @@ html body {
     @apply [&>*]:first:mt-0 [&>*]:last:mb-0 [&>section:first-child>*]:mt-0 [&>section:last-child>*]:mb-0;
 
     p {
-      @apply text-main my-5 leading-7 not-first:mt-5;
+      @apply font-serif text-base text-main mb-4 leading-7 not-first:mt-3;
     }
 
     h1 {
-      @apply font-display text-main mt-0 mb-6 scroll-m-20 text-3xl leading-tight font-medium;
+      @apply font-display text-main mt-5 mb-6 scroll-m-20 text-3xl leading-tight font-medium;
     }
 
     h2 {
-      @apply font-display text-main mt-8 mb-4 scroll-m-20 text-2xl leading-tight font-medium;
+      @apply font-display text-main mt-5 mb-5 scroll-m-20 text-2xl leading-tight font-medium;
     }
 
     h3 {
-      @apply font-display text-main mt-6 mb-4 scroll-m-20 text-xl leading-snug font-medium;
+      @apply font-display text-main mt-5 mb-4 scroll-m-20 text-xl leading-tight font-medium;
     }
 
     h4 {
-      @apply font-display text-main mt-6 mb-3 scroll-m-20 text-lg leading-normal font-medium;
+      @apply font-display text-main mt-5 mb-3 scroll-m-20 text-lg leading-tight font-medium;
     }
 
     h5 {
-      @apply font-display text-main mt-5 mb-3 scroll-m-20 leading-normal font-medium;
+      @apply font-display text-main mt-5 mb-2 scroll-m-20 text-base leading-tight font-medium;
     }
 
     h6 {
-      @apply font-display text-main mt-5 mb-3 scroll-m-20 leading-normal font-medium;
+      @apply font-display text-main mt-5 mb-2 scroll-m-20 text-sm leading-tight font-medium;
     }
 
     a {
@@ -176,7 +219,7 @@ html body {
     }
 
     li {
-      @apply text-main pl-2 leading-5 [&>p]:my-0;
+      @apply text-main my-1 pl-2 leading-5 [&>p]:my-0;
     }
 
     ul ul,
@@ -187,7 +230,7 @@ html body {
     }
 
     :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-      @apply bg-slate-300/60 relative rounded-sm px-[0.3rem] py-[0.2rem] text-sm;
+      @apply bg-slate-300/60 relative rounded-sm px-[0.3rem] py-[0.2rem] text-sm leading-snug;
       font-family: var(--font-mono), monospace;
     }
 
@@ -240,7 +283,7 @@ html body {
     }
 
     blockquote {
-      @apply [&_*]:text-main my-6 border-l-2 pl-6;
+      @apply [&_*]:text-main my-6 border-l-2 pl-6 my-6 leading-7;
     }
 
     hr {
@@ -269,11 +312,11 @@ html body {
 
     img,
     video {
-      @apply my-8 rounded-sm;
+      @apply my-5 rounded-sm;
     }
 
     figure {
-      @apply my-8;
+      @apply my-5;
     }
 
     figcaption {
@@ -287,7 +330,8 @@ html body {
     }
 
     em {
-      @apply text-slate-500;
+      /*@apply text-slate-500;*/
+      @apply text-main;
     }
 
     kbd {
