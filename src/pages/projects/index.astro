@@ -11,7 +11,7 @@ const posts = (await getCollection("posts")).sort(
 ---
 
 <Layout>
-  <h1 class="italic text-display scroll-m-20 text-4xl font-medium">Projects</h1>
+  <h1 class="italic scroll-m-20 text-4xl font-medium">Projects</h1>
   <section class="mt-8">
     <ul class="list-none m-0 grid grid-cols-1 md:grid-cols-2 gap-2">
       {
@@ -27,7 +27,7 @@ const posts = (await getCollection("posts")).sort(
                   class="rounded-sm w-full py-2"
                 />
               )}
-              <h4 class="title text-display leading-normal">
+              <h4 class="title leading-normal">
                 {post.data.title}
               </h4>
             </a>

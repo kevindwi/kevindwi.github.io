@@ -9,41 +9,33 @@ const posts = (await getCollection("posts")).sort(
 ---
 
 <Layout>
-    <!-- <div class="mb-4 w-8 h-8">
-        <div
-            class="w-8 h-8 aspect-square bg-linear-65 from-blue-500 to-purple-500 rounded-lg"
-        >
-        </div>
-    </div> -->
+    <!-- 
+        <div class="mb-4 w-8 h-8">
+            <div class="w-8 h-8 aspect-square bg-linear-65 from-blue-500 to-purple-500 rounded-lg">
+            </div>
+        </div> 
+    -->
 
-    <h1 class="text-2xl text-display italic">Hello, I'm Kevin</h1>
-    <h2 class="text-xl italic">Electrical Engineer Student</h2>
+    <h1 class="text-2xl font-serif italic mb-0 pb-0">Hello, I'm Kevin</h1>
+    <h2 class="text-lg italic">Electrical Engineering Student</h2>
 
     <p>
-        Mahasiswa Teknik Elektro yang memiliki antusiasme tinggi di bidang
-        otomasi industri dan sistem kendali. Fokus utama saya terletak pada
-        pengembangan sistem yang efisien melalui teknologi PLC dan control
-        systems.
+       Final-year Electrical Engineering student at Universitas Negeri Surabaya with hands-on experience bridging embedded hardware, autonomous robotics, and industrial control systems.
     </p>
     <p>
-        Selama perjalanan akademik, saya aktif terlibat dalam berbagai proyek
-        riset, pemahaman sistem tenaga listrik, hingga pengalaman magang
-        praktis. Pengalaman-pengalaman tersebut telah mengasah kemampuan saya
-        dalam memecahkan masalah teknis yang kompleks serta beradaptasi dengan
-        dinamika kerja di lapangan.
+       Rather than focusing solely on classroom theory, I spend my time building, simulating, and testing real-world electromechanical and software systems—from multi-sensor mobile robots to real-time telemetry interfaces.
     </p>
 
     <div class="my-8">
         <h3 class="text-slate-900 font-medium">Contact</h3>
-        <ul class="flex space-x-3 list-none m-0 *:p-0">
-            <li><a href="#">Github</a></li>
-            <li><a href="#">Email</a></li>
-            <li><a href="#">CV</a></li>
+        <ul class="flex italic space-x-3 list-none m-0 *:p-0">
+            <li><a href="https://github.com/kevindwi">Github</a></li>
+            <li><a href="mailto:kevindwi356@gmail.com">Email</a></li>
+            <!-- <li><a href="#">CV</a></li> -->
         </ul>
     </div>
 
-    <h3 class="text-slate-900 font-medium">Project</h3>
-    <p>Ini beberapa project yang saya buat:</p>
+    <h3 class="text-slate-900 font-medium">Blog</h3>
     <ul class="list-none m-0">
         {
             posts.map((post) => (
@@ -52,7 +44,7 @@ const posts = (await getCollection("posts")).sort(
                         href={`/posts/${post.id}/`}
                         class="flex justify-between decoration-none"
                     >
-                        <h5 class="title text-display max-w-42 md:max-w-[75%] leading-6 mb-0 md:leading-4">
+                        <h5 class="font-serif italic max-w-42 md:max-w-[75%] leading-6 mb-0 md:leading-4">
                             {post.data.title}
                         </h5>
 
@@ -62,17 +54,4 @@ const posts = (await getCollection("posts")).sort(
             ))
         }
     </ul>
-
-    <!-- <p>
-        Have fun! If you get stuck, remember to
-        <a href="https://docs.astro.build/">read the docs</a>
-        or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-    </p>
-    <p>
-        Looking for a blog template with a bit more personality? Check out
-        <a href="https://github.com/Charca/astro-blog-template"
-            >astro-blog-template</a
-        >
-        by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-    </p> -->
 </Layout>

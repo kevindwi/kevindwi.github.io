@@ -1,355 +1,325 @@
 @import "tailwindcss";
 
-/* newsreader-latin-wght-normal */
-@font-face {
-  font-family: "Newsreader Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url(@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2)
-    format("woff2-variations");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-
 /* source-code-pro-latin-wght-normal */
 @font-face {
-  font-family: "Source Code Pro Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 900;
-  src: url(@fontsource-variable/source-code-pro/files/source-code-pro-latin-wght-normal.woff2)
-    format("woff2-variations");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-
-/* lora-latin-wght-normal */
-@font-face {
-  font-family: 'Lora Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 700;
-  src: url(@fontsource-variable/lora/files/lora-latin-wght-normal.woff2) format('woff2-variations');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+    font-family: "Source Code Pro Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url(@fontsource-variable/source-code-pro/files/source-code-pro-latin-wght-normal.woff2) format("woff2-variations");
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+        U+2215, U+FEFF, U+FFFD;
 }
 
 @theme {
-  --spacing: 4.5px;
+    --spacing: 4.5px;
+    --font-sans: "Google Sans", sans-serif;
+    --font-serif: "Lora", serif;
+    --font-mono: "Source Code Pro Variable", monospace;
 
-  --font-display: "Newsreader Variable", serif;
-  --font-serif: "Lora Variable", serif;
-  --font-mono: "Source Code Pro Variable", monospace;
-
-  --color-main: rgb(52, 54, 77);
-  --color-display: rgb(31, 26, 214);
+    --color-main: #1F2937;
+    --color-content: #3e4044;
 }
 
 html body {
-  background: rgb(240, 240, 240);
-  color: rgb(52, 54, 77);
+    background: rgb(255, 255, 255);
+    color: var(--color-main);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 @layer components {
-  body {
-    @apply font-serif;
-  }
-
-  h1 {
-    @apply font-display text-3xl text-main leading-10;
-  }
-
-  h2 {
-    @apply font-display text-2xl text-main leading-7;
-  }
-
-  h3 {
-    @apply font-display text-main mb-4 text-xl leading-normal;
-  }
-
-  h4 {
-    @apply font-display text-main mb-3 text-lg leading-normal;
-  }
-
-  h5 {
-    @apply font-display text-main mb-2 text-base leading-normal;
-  }
-
-  h6 {
-    @apply font-display text-main mb-2 text-sm leading-normal;
-  }
-
-  p {
-    @apply font-serif text-base text-main my-5 leading-7 not-first:mt-5;
-  }
-
-  a {
-    @apply font-display text-display italic break-words underline underline-offset-[3px] transition-colors;
-  }
-
-  ul {
-    @apply font-serif ml-6 list-disc [&>li]:mt-2;
-  }
-
-  ol {
-    @apply ml-6 list-decimal [&>li]:mt-2;
-    @apply [&[type='A']]:list-[upper-alpha] [&[type='I']]:list-[upper-roman] [&[type='a']]:list-[lower-alpha] [&[type='i']]:list-[lower-roman];
-  }
-
-  li {
-    @apply font-serif text-main pl-2 leading-5 [&>p]:my-0;
-  }
-
-  ul ul,
-  ol ol,
-  ul ol,
-  ol ul {
-    @apply my-2 ml-6;
-  }
-
-  :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    @apply bg-slate-200 relative rounded-sm px-[0.3rem] py-[0.2rem] text-sm;
-    font-family: var(--font-mono), monospace;
-  }
-
-  :where(a code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    color: inherit;
-  }
-
-  :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    color: var(--tw-prose-pre-code);
-    background-color: var(--tw-prose-pre-bg);
-    overflow-x: auto;
-    font-weight: 400;
-    font-size: 0.875em;
-    line-height: 1.7142857;
-    margin-top: 1.7142857em;
-    margin-bottom: 1.7142857em;
-    border-radius: 0.25rem;
-    padding-top: 0.8571429em;
-    padding-inline-end: 1.1428571em;
-    padding-bottom: 0.8571429em;
-    padding-inline-start: 1.1428571em;
-  }
-
-  :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    background-color: transparent;
-    border-width: 0;
-    border-radius: 0;
-    padding: 0;
-    font-weight: inherit;
-    color: inherit;
-    font-size: inherit;
-    font-family: inherit;
-    line-height: inherit;
-  }
-
-  :where(pre code):not(
-      :where([class~="not-prose"], [class~="not-prose"] *)
-    )::before {
-    content: none;
-  }
-
-  :where(pre code):not(
-      :where([class~="not-prose"], [class~="not-prose"] *)
-    )::after {
-    content: none;
-  }
-
-  .expressive-code {
-    @apply my-6 [&_.title]:font-bold!;
-  }
-
-  blockquote {
-    @apply [&_*]:text-main my-6 border-l-2 pl-6;
-  }
-
-  /* Article style*/
-  .prose {
-    @apply text-main text-base leading-7;
-    @apply [&>*]:first:mt-0 [&>*]:last:mb-0 [&>section:first-child>*]:mt-0 [&>section:last-child>*]:mb-0;
-
-    p {
-      @apply font-serif text-base text-main mb-4 leading-7 not-first:mt-3;
+    body {
+        @apply font-sans;
     }
 
     h1 {
-      @apply font-display text-main mt-5 mb-6 scroll-m-20 text-3xl leading-tight font-medium;
+        @apply font-sans text-main mb-4 text-2xl font-medium leading-tight;
     }
 
     h2 {
-      @apply font-display text-main mt-5 mb-5 scroll-m-20 text-2xl leading-tight font-medium;
+        @apply font-sans text-main mb-4 text-xl font-medium leading-tight;
     }
 
     h3 {
-      @apply font-display text-main mt-5 mb-4 scroll-m-20 text-xl leading-tight font-medium;
+        @apply font-sans text-main mb-4 text-lg font-medium leading-snug;
     }
 
     h4 {
-      @apply font-display text-main mt-5 mb-3 scroll-m-20 text-lg leading-tight font-medium;
+        @apply font-sans text-main mb-3 text-base font-medium leading-snug;
     }
 
     h5 {
-      @apply font-display text-main mt-5 mb-2 scroll-m-20 text-base leading-tight font-medium;
+        @apply font-sans text-main mb-2 text-sm font-medium leading-snug;
     }
 
     h6 {
-      @apply font-display text-main mt-5 mb-2 scroll-m-20 text-sm leading-tight font-medium;
+        @apply font-sans text-main mb-2 text-xs font-medium leading-snug;
+    }
+
+    p {
+        @apply font-sans text-base text-content my-4 leading-7 not-first:mt-4;
     }
 
     a {
-      @apply text-display break-words underline underline-offset-[3px] transition-colors;
-    }
-
-    strong {
-      @apply text-main font-semibold;
+        @apply font-serif text-main break-words underline underline-offset-4 decoration-slate-400 transition-colors hover:decoration-slate-700;
     }
 
     ul {
-      @apply ml-6 list-disc [&>li]:mt-2;
+        @apply font-sans ml-6 list-disc [&>li]:mt-2;
     }
 
     ol {
-      @apply ml-6 list-decimal [&>li]:mt-2;
-      @apply [&[type='A']]:list-[upper-alpha] [&[type='I']]:list-[upper-roman] [&[type='a']]:list-[lower-alpha] [&[type='i']]:list-[lower-roman];
+        @apply ml-6 list-decimal [&>li]:mt-2;
+        @apply [&[type='A']]:list-[upper-alpha] [&[type='I']]:list-[upper-roman] [&[type='a']]:list-[lower-alpha] [&[type='i']]:list-[lower-roman];
     }
 
     li {
-      @apply text-main my-1 pl-2 leading-5 [&>p]:my-0;
+        @apply font-sans text-main pl-2 leading-5 [&>p]:my-0;
     }
 
     ul ul,
     ol ol,
     ul ol,
     ol ul {
-      @apply my-2 ml-6;
+        @apply my-2 ml-6;
     }
 
     :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-      @apply bg-slate-300/60 relative rounded-sm px-[0.3rem] py-[0.2rem] text-sm leading-snug;
-      font-family: var(--font-mono), monospace;
+        @apply bg-slate-200 relative rounded-sm px-[0.3rem] py-[0.2rem] text-sm;
+        font-family: var(--font-mono), monospace;
     }
 
     :where(a code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-      color: inherit;
+        color: inherit;
     }
 
     :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-      color: var(--tw-prose-pre-code);
-      background-color: var(--tw-prose-pre-bg);
-      overflow-x: auto;
-      font-weight: 400;
-      font-size: 0.875em;
-      line-height: 1.7142857;
-      margin-top: 1.7142857em;
-      margin-bottom: 1.7142857em;
-      border-radius: 0.25rem;
-      padding-top: 0.8571429em;
-      padding-inline-end: 1.1428571em;
-      padding-bottom: 0.8571429em;
-      padding-inline-start: 1.1428571em;
+        color: var(--tw-prose-pre-code);
+        background-color: var(--tw-prose-pre-bg);
+        overflow-x: auto;
+        font-weight: 400;
+        font-size: 0.875em;
+        line-height: 1.7142857;
+        margin-top: 1.7142857em;
+        margin-bottom: 1.7142857em;
+        border-radius: 0.25rem;
+        padding-top: 0.8571429em;
+        padding-inline-end: 1.1428571em;
+        padding-bottom: 0.8571429em;
+        padding-inline-start: 1.1428571em;
     }
 
     :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-      background-color: transparent;
-      border-width: 0;
-      border-radius: 0;
-      padding: 0;
-      font-weight: inherit;
-      color: inherit;
-      font-size: inherit;
-      font-family: inherit;
-      line-height: inherit;
+        background-color: transparent;
+        border-width: 0;
+        border-radius: 0;
+        padding: 0;
+        font-weight: inherit;
+        color: inherit;
+        font-size: inherit;
+        font-family: inherit;
+        line-height: inherit;
     }
 
-    :where(pre code):not(
-        :where([class~="not-prose"], [class~="not-prose"] *)
-      )::before {
-      content: none;
+    :where(pre code):not( :where([class~="not-prose"], [class~="not-prose"] *))::before {
+        content: none;
     }
 
-    :where(pre code):not(
-        :where([class~="not-prose"], [class~="not-prose"] *)
-      )::after {
-      content: none;
+    :where(pre code):not( :where([class~="not-prose"], [class~="not-prose"] *))::after {
+        content: none;
     }
 
     .expressive-code {
-      @apply my-6 [&_.title]:font-bold!;
+        @apply my-6 [&_.title]:font-bold;
     }
 
     blockquote {
-      @apply [&_*]:text-main my-6 border-l-2 pl-6 my-6 leading-7;
+        @apply my-5 border-l-2 border-slate-300 bg-slate-50 px-4 py-2 text-content [&_*]:text-content;
     }
 
-    hr {
-      @apply h-px text-slate-200 border-0 my-8 border-t;
-    }
+    /* Article style*/
+    .prose {
+        @apply text-content text-base leading-7;
+        @apply [&>*]:first:mt-0 [&>*]:last:mb-0 [&>section:first-child>*]:mt-0 [&>section:last-child>*]:mb-0;
 
-    table {
-      @apply my-8 w-full text-sm;
-    }
+        h1 {
+            @apply font-sans text-main text-2xl font-medium tracking-tight leading-tight mb-3 mt-7;
+        }
 
-    thead {
-      @apply border-slate-200/30 border-b;
-    }
+        h2 {
+            @apply font-sans text-main text-xl font-medium leading-tight mb-3 mt-6;
+        }
 
-    th {
-      @apply border border-slate-600/20 px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right;
-    }
+        h3 {
+            @apply font-sans text-main text-lg font-medium leading-snug mb-2 mt-5;
+        }
 
-    tbody tr {
-      @apply border-slate-200/20 odd:bg-slate-200/50 border-b;
-    }
+        h4 {
+            @apply font-sans text-main text-base font-medium mb-2 mt-4;
+        }
 
-    td {
-      @apply border border-slate-600/20 px-4 py-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right;
-    }
+        h5 {
+            @apply font-sans text-main text-sm font-medium mb-2 mt-4;
+        }
 
-    img,
-    video {
-      @apply my-5 rounded-sm;
-    }
+        h6 {
+            @apply font-sans text-main text-xs font-medium mb-2 mt-3;
+        }
+        
+        p {
+            @apply font-sans text-content mb-4 leading-7 not-first:mt-3;
+        }
 
-    figure {
-      @apply my-5;
-    }
+        a {
+            @apply font-serif italic text-main break-words underline underline-offset-[3px] decoration-slate-400 transition-colors hover:decoration-slate-700;
+        }
 
-    figcaption {
-      @apply text-slate-500;
-    }
+        strong {
+            @apply text-main font-semibold;
+        }
 
-    mark {
-      background-color: #fef4ad;
-      padding: 6px;
-      color: #160404;
-    }
+        ul {
+            @apply ml-6 list-disc [&>li]:mt-2;
+        }
 
-    em {
-      /*@apply text-slate-500;*/
-      @apply text-main;
-    }
+        ol {
+            @apply ml-6 list-decimal [&>li]:mt-2;
+            @apply [&[type='A']]:list-[upper-alpha] [&[type='I']]:list-[upper-roman] [&[type='a']]:list-[lower-alpha] [&[type='i']]:list-[lower-roman];
+        }
 
-    kbd {
-      @apply text-main bg-stone-200 rounded-sm px-2 py-1 text-xs font-semibold;
-    }
+        li {
+            @apply text-content my-1 pl-2 leading-6 [&>p]:my-0;
+        }
 
-    .katex-display {
-      @apply my-6 overflow-x-auto overflow-y-hidden py-2 tracking-normal;
+        ul ul,
+        ol ol,
+        ul ol,
+        ol ul {
+            @apply my-2 ml-6;
+        }
+
+        :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+            @apply bg-slate-200/60 border border-slate-200 relative rounded-sm px-[0.3rem] py-[0.2rem] text-xs font-medium leading-snug;
+            font-family: var(--font-mono), monospace;
+        }
+
+        :where(a code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+            color: inherit;
+        }
+
+        :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+            color: var(--tw-prose-pre-code);
+            background-color: var(--tw-prose-pre-bg);
+            overflow-x: auto;
+            font-weight: 400;
+            font-size: 0.875em;
+            line-height: 1.7142857;
+            margin-top: 1.7142857em;
+            margin-bottom: 1.7142857em;
+            border-radius: 0.25rem;
+            padding-top: 0.8571429em;
+            padding-inline-end: 1.1428571em;
+            padding-bottom: 0.8571429em;
+            padding-inline-start: 1.1428571em;
+        }
+
+        :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+            background-color: transparent;
+            border-width: 0;
+            border-radius: 0;
+            padding: 0;
+            font-weight: inherit;
+            color: inherit;
+            font-size: inherit;
+            font-family: inherit;
+            line-height: inherit;
+        }
+
+        :where(pre code):not( :where([class~="not-prose"], [class~="not-prose"] *))::before {
+            content: none;
+        }
+
+        :where(pre code):not( :where([class~="not-prose"], [class~="not-prose"] *))::after {
+            content: none;
+        }
+
+        .expressive-code {
+            @apply my-6 [&_.title]:font-bold;
+        }
+
+        blockquote {
+            @apply [&_*]:text-main my-6 border-l-2 pl-6 leading-7;
+        }
+
+        hr {
+            @apply h-px text-slate-200 border-0 my-8 border-t;
+        }
+
+        table {
+            @apply my-8 w-full text-sm;
+        }
+
+        thead {
+            @apply border-slate-200/30 border-b;
+        }
+
+        th {
+            @apply border border-slate-600/20 px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right;
+        }
+
+        tbody tr {
+            @apply border-slate-200/20 odd:bg-slate-200/50 border-b;
+        }
+
+        td {
+            @apply border border-slate-600/20 px-4 py-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right;
+        }
+
+        img,
+        video {
+            @apply my-5 rounded-sm;
+        }
+
+        figure {
+            @apply my-5;
+        }
+
+        figcaption {
+            @apply text-slate-500;
+        }
+
+        mark {
+            background-color: #fef4ad;
+            padding: 6px;
+            color: #160404;
+        }
+
+        em {
+            /*@apply text-slate-500;*/
+            @apply text-main;
+        }
+
+        kbd {
+            @apply text-main bg-stone-200 rounded-sm px-2 py-1 text-xs font-medium;
+        }
+
+        .katex-display {
+            @apply my-6 overflow-x-auto overflow-y-hidden py-2 tracking-normal;
+        }
     }
-  }
 }
 
 ::selection {
-  background-color: #fef4ad;
-  color: #160404;
+    background-color: #fef4ad;
+    color: #160404;
 }
 
 ::-moz-selection {
-  background-color: #fef4ad;
-  color: #160404;
+    background-color: #fef4ad;
+    color: #160404;
 }

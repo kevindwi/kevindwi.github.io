@@ -10,8 +10,8 @@ const posts = (await getCollection("posts")).sort(
 ---
 
 <Layout>
-    <h1 class="italic text-display scroll-m-20 text-4xl font-medium">
-        Articles
+    <h1 class="italic scroll-m-20 text-3xl font-serif font-medium">
+        Blog
     </h1>
     <section class="mt-8">
         <ul class="list-none m-0">
@@ -22,7 +22,7 @@ const posts = (await getCollection("posts")).sort(
                             href={`/posts/${post.id}/`}
                             class="flex justify-between decoration-none"
                         >
-                            <h5 class="title text-display max-w-42 md:max-w-[75%] leading-6 mb-0 md:leading-4">
+                            <h5 class="title max-w-42 md:max-w-[75%] font-serif leading-6 mb-0 md:leading-4">
                                 {post.data.title}
                             </h5>
 

@@ -23,6 +23,10 @@
     "@fontsource-variable/source-code-pro": "^5.2.7",
     "@tailwindcss/vite": "^4.2.2",
     "astro": "^6.1.8",
+    "astro-expressive-code": "^0.44.4",
+    "katex": "^0.19.4",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
     "sharp": "^0.34.3",
     "tailwindcss": "^4.2.2"
   }

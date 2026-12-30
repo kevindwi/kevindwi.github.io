@@ -22,8 +22,8 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
       <article>
         {
           /*<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>*/
+			  {heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+			</div>*/
         }
 
         <div class="mb-3">
@@ -36,10 +36,10 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
               )
             }
           </div>
-          <h1 class="italic text-display scroll-m-20 text-4xl font-medium">
+          <h1 class="italic scroll-m-20 font-serif text-3xl font-medium">
             {title}
           </h1>
-          <div class="text-sm font-medium text-slate-600 py-2">
+          <div class="text-sm font-sans text-slate-800 py-2">
             <FormattedDate date={pubDate} />
           </div>
           <hr class="text-slate-200" />
